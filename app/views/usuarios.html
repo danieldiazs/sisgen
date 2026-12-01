@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestión de Usuarios</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../../public/css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-light p-4">
+
+<!-- Verificación de usuario admin-->
+<script>
+  const rol = localStorage.getItem("rol");
+
+  if (rol !== "admin") {
+    alert("No eres administrador, por lo que no puedes entrar acá");
+    window.location.href = "usuarios.html";
+  }
+</script>
+
+
+<!-- Sidebar -->
+
+<div class="d-flex">
+  <nav id="sidebarMenu" class="sidebar">
+    <div class="position-sticky">
+      <div class="list-group list-group-flush mx-3 mt-4">
+        
+        <a href="dashboard.html" class="list-group-item list-group-item-action py-2 ripple">
+          <i class="bi bi-speedometer2 me-2"></i><span>Dashboard</span>
+        </a>
+        
+        <a href="inventario.html" class="list-group-item list-group-item-action py-2 ripple">
+          <i class="bi bi-box-seam me-2"></i><span>Inventario</span>
+        </a>
+        
+        <a href="compras.html" class="list-group-item list-group-item-action py-2 ripple">
+          <i class="bi bi-cart-plus me-2"></i><span>Compras</span>
+        </a>
+
+        <a href="usuarios.html" class="list-group-item list-group-item-action py-2 ripple">
+          <i class="bi bi-people me-2"></i><span>Usuarios</span>
+        </a>
+        
+        <a href="index.html" class="list-group-item list-group-item-action py-2 ripple">
+          <i class="bi bi-box-arrow-right me-2"></i><span>Salir</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container-fluid" style="margin-left: 220px;">
+    <!-- contenido pag
+
+  <!-- Flecha para volver -->
+  <a href="dashboard.html" class="text-decoration-none text-dark mb-3 d-inline-block">
+    ← Volver
+  </a>
+
+  <h2 class="text-center mb-4">Gestión de Usuarios</h2>
+
+  <!-- Tabla de usuarios -->
+  <div class="table-responsive">
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol</th>
+        </tr>
+      </thead>
+      <tbody id="tablaUsuarios">
+        <!-- Filas de usuarios se llenan dinámicamente -->
+    </table>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../public/js/main.js"></script>
+
+</body>
+</html>
